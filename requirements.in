@@ -1,4 +1,8 @@
-openwakeword==0.4.0
-sounddevice==0.5.5
+# base
 numpy==2.4.4
+# audio input
+sounddevice==0.5.5
+# wake word
+openwakeword==0.4.0
+# dev
 pip-tools==7.7.0
