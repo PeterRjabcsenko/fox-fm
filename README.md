@@ -20,3 +20,24 @@ pip install:
 
 conda install -c conda-forge portaudio=19.7.0
 ```
+
+### ENV VAR EXPORT SCRIPT
+
+##### for windows
+
+to export required env vars:
+
+run_before_running_application_on_windows.txt
+
+to verify:
+
+check_if_before_script_worked.txt
+
+##### for linux
+
+run the
+
+env-fw-cuda.sh
+
+script
+WARNING: this is not tested yet

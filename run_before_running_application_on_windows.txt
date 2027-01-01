@@ -1,0 +1,2 @@
+$nvidiaDirs = python -c "import glob, os, site; roots = list(dict.fromkeys(site.getsitepackages() + ([site.getusersitepackages()] if site.getusersitepackages() else []))); hits = sorted({d for r in roots for p in glob.glob(os.path.join(r, 'nvidia', '**', '*.dll'), recursive=True) for d in [os.path.dirname(p)]}); print(';'.join(hits))"
+if ($nvidiaDirs) { $env:PATH = "$nvidiaDirs;$env:PATH" }

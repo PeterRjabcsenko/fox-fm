@@ -1,0 +1,1 @@
+where.exe cublas64_12.dll; python -c "import ctranslate2; print(ctranslate2.get_cuda_device_count())"
