@@ -20,7 +20,7 @@ class TranscriptionService:
 
         self.SAMPLE_RATE = 16000
         self.CHUNK_SIZE = 80000
-        self.model = WhisperModel("small")
+        self.model = WhisperModel("medium")
 
         if self.info:
             self.logger.info(f"initialized ({time() - time_init:.2f}s)")
