@@ -19,8 +19,8 @@ class TranscriptionService:
         self.cfg = cfg
 
         self.SAMPLE_RATE = 16000
-        self.CHUNK_SIZE = 48000
-        self.model = WhisperModel("base")
+        self.CHUNK_SIZE = 80000
+        self.model = WhisperModel("small")
 
         if self.info:
             self.logger.info(f"initialized ({time() - time_init:.2f}s)")
@@ -36,7 +36,7 @@ class TranscriptionService:
 
         with sd.InputStream(samplerate=self.SAMPLE_RATE, channels=1, dtype="int16") as stream:
             while True:
-                for n in (3, 2, 1):
+                for n in (2, 1):
                     print(f"{n}...")
                     sleep(1)
                 print("RECORDING!\n")
