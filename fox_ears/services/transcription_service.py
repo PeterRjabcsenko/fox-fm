@@ -1,5 +1,5 @@
 import logging
-from time import time
+from time import sleep, time
 
 import numpy as np
 import sounddevice as sd
@@ -20,7 +20,7 @@ class TranscriptionService:
 
         self.SAMPLE_RATE = 16000
         self.CHUNK_SIZE = 48000
-        self.model = WhisperModel("tiny")
+        self.model = WhisperModel("base")
 
         if self.info:
             self.logger.info(f"initialized ({time() - time_init:.2f}s)")
@@ -36,10 +36,20 @@ class TranscriptionService:
 
         with sd.InputStream(samplerate=self.SAMPLE_RATE, channels=1, dtype="int16") as stream:
             while True:
+                for n in (3, 2, 1):
+                    print(f"{n}...")
+                    sleep(1)
+                print("RECORDING!\n")
+
+                available = stream.read_available
+                if available:
+                    stream.read(available)
+
                 audio, _ = stream.read(self.CHUNK_SIZE)
                 audio = audio.flatten().astype(np.float32) / 32768.0
 
                 self._transcribe(audio)
+                print("DONE!\n")
 
     def _transcribe(self, audio: np.ndarray):
         segments, _ = self.model.transcribe(audio)
