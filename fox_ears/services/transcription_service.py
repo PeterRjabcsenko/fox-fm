@@ -19,7 +19,7 @@ class TranscriptionService:
         self.cfg = cfg
 
         self.SAMPLE_RATE = 16000
-        self.CHUNK_SIZE = 80000
+        self.CHUNK_SIZE = 160000
         self.model = WhisperModel("large-v3")
 
         if self.info:
@@ -36,9 +36,9 @@ class TranscriptionService:
 
         with sd.InputStream(samplerate=self.SAMPLE_RATE, channels=1, dtype="int16") as stream:
             while True:
-                for n in (2, 1):
-                    print(f"{n}...")
-                    sleep(1)
+                #for n in (2, 1):
+                #    print(f"{n}...")
+                #    sleep(1)
                 print("RECORDING!\n")
 
                 available = stream.read_available
@@ -48,11 +48,11 @@ class TranscriptionService:
                 audio, _ = stream.read(self.CHUNK_SIZE)
                 audio = audio.flatten().astype(np.float32) / 32768.0
 
-                self._transcribe(audio)
+                self._translate(audio)
                 print("DONE!\n")
 
-    def _transcribe(self, audio: np.ndarray):
-        segments, _ = self.model.transcribe(audio)
+    def _translate(self, audio: np.ndarray):
+        segments, _ = self.model.transcribe(audio, task="translate")
         text = "".join(segment.text for segment in segments).strip()
         if text:
             print("\n")
