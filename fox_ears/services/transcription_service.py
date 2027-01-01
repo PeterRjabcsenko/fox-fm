@@ -3,6 +3,7 @@ from time import time
 
 import numpy as np
 import sounddevice as sd
+from faster_whisper import WhisperModel
 
 from fox_ears.config.config import Config
 
@@ -18,7 +19,8 @@ class TranscriptionService:
         self.cfg = cfg
 
         self.SAMPLE_RATE = 16000
-        self.CHUNK_SIZE = 32000
+        self.CHUNK_SIZE = 48000
+        self.model = WhisperModel("tiny")
 
         if self.info:
             self.logger.info(f"initialized ({time() - time_init:.2f}s)")
@@ -35,6 +37,14 @@ class TranscriptionService:
         with sd.InputStream(samplerate=self.SAMPLE_RATE, channels=1, dtype="int16") as stream:
             while True:
                 audio, _ = stream.read(self.CHUNK_SIZE)
-                audio = audio.flatten().astype(np.float32)
+                audio = audio.flatten().astype(np.float32) / 32768.0
 
-                print("AAAAAAA", audio[:8])
+                self._transcribe(audio)
+
+    def _transcribe(self, audio: np.ndarray):
+        segments, _ = self.model.transcribe(audio)
+        text = "".join(segment.text for segment in segments).strip()
+        if text:
+            print("\n")
+            print(text)
+            print("\n")
