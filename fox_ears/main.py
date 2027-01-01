@@ -1,7 +1,7 @@
 import logging
 
 from fox_ears.config.config import Config
-from fox_ears.services.wake_up_service import WakeUpService
+from fox_ears.services.transcription_service import TranscriptionService
 from fox_ears.routers.general_api import GeneralAPI
 
 cfg: Config = Config.get_instance()
@@ -22,7 +22,7 @@ general_api = GeneralAPI(cfg)
 
 
 def main():
-    wake_up_service = WakeUpService(cfg)
+    wake_up_service = TranscriptionService(cfg)
     wake_up_service()
 
 
